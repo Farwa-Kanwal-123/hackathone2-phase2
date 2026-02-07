@@ -208,3 +208,112 @@ Wait for consent; never auto-create ADRs. Group related decisions (stacks, authe
 
 ## Code Standards
 See `.specify/memory/constitution.md` for code quality, testing, performance, security, and architecture principles.
+
+---
+
+# Phase II: Todo Full-Stack Web Application
+
+## Project Overview
+Transform the console todo application into a modern multi-user web application with persistent storage using Spec-Driven Development (SDD) and Claude Code agents.
+
+### Development Approach
+Use the Agentic Dev Stack workflow:
+1. Write spec → Generate plan → Break into tasks → Implement via Claude Code
+2. No manual coding allowed
+3. Review process, prompts, and iterations at each phase
+
+### Technology Stack
+
+| Layer | Technology | Agent |
+|-------|-----------|-------|
+| Frontend | Next.js 16+ (App Router) | **Frontend Agent** (nextjs-ui-specialist) |
+| Backend | Python FastAPI | **Backend Agent** (fastapi-backend-specialist) |
+| Database | Neon Serverless PostgreSQL | **DB Agent** (neon-db-specialist) |
+| ORM | SQLModel | DB Agent |
+| Authentication | Better Auth (JWT) | **Auth Agent** (auth-specialist) |
+
+## Core Requirements
+
+### Basic Level Functionality (All 5 Features)
+Implement as a responsive web application:
+1. Create tasks
+2. View all tasks
+3. Mark tasks complete
+4. Delete tasks
+5. Task persistence across sessions
+
+### Key Features
+- **RESTful API Endpoints:** FastAPI backend with OpenAPI documentation
+- **Responsive Frontend:** Next.js App Router with Tailwind CSS
+- **Multi-User Support:** User-scoped data via JWT authentication
+- **Persistent Storage:** Neon Serverless PostgreSQL with SQLModel ORM
+
+## Authentication Flow (Better Auth + JWT)
+
+### How It Works
+1. **User Signup/Signin:** Frontend → Better Auth creates session and issues JWT token
+2. **API Requests:** Frontend includes `Authorization: Bearer <token>` header
+3. **Backend Verification:** Extracts token, verifies signature using shared secret
+4. **User Identification:** Decodes token to get user ID/email
+5. **Data Filtering:** Returns only tasks belonging to authenticated user
+
+### Security Considerations
+- JWT tokens: Self-contained, stateless credentials
+- Token verification: Signature validated using shared secret
+- User isolation: Backend filters tasks by decoded user ID from token
+- Environment variables: Never hardcode secrets (use `.env`)
+
+## Agent Responsibilities
+
+### Frontend Agent (nextjs-ui-specialist)
+- Create responsive pages and components
+- Implement authentication UI (signup/signin forms)
+- Build task management interface (create, read, update, delete)
+- Handle client-side routing and state management
+- Integrate with FastAPI backend via API calls
+- Apply Tailwind CSS for consistent styling
+
+### Backend Agent (fastapi-backend-specialist)
+- Design RESTful API endpoints with OpenAPI compliance
+- Implement request/response validation (Pydantic)
+- Handle JWT token verification and user authentication middleware
+- Build async database operations
+- Implement error handling and structured logging
+- Create endpoints: POST (create), GET (list), PATCH (update), DELETE
+
+### Database Agent (neon-db-specialist)
+- Design PostgreSQL schema using SQLModel
+- Create migrations for user, task, and authentication tables
+- Set up Neon connection pooling and autoscaling
+- Optimize queries and indexing for performance
+- Handle data relationships and constraints
+
+### Auth Agent (auth-specialist)
+- Configure Better Auth for JWT token generation
+- Design secure signup/signin flows
+- Implement password hashing and validation
+- Set up token expiration and refresh strategies
+- Ensure OWASP security best practices
+
+## Execution Contract
+
+For each development phase:
+1. **Spec Phase:** Define feature requirements clearly
+2. **Plan Phase:** Design architecture and API contracts
+3. **Tasks Phase:** Break into testable, implementable steps
+4. **Implementation:** Assign to appropriate agent(s)
+5. **Validation:** Run tests and confirm acceptance criteria
+6. **Documentation:** Create PHRs and ADRs as needed
+
+## Next Steps
+1. Create specification for Phase II requirements
+2. Design architecture and API contracts
+3. Break down into implementable tasks
+4. Execute tasks using assigned agents
+5. Review and iterate based on feedback
+
+## Active Technologies
+- Python 3.11+ (Backend) + FastAPI 0.104+, SQLModel 0.0.14+, Better Auth (JWT) (001-task-crud-api)
+
+## Recent Changes
+- 001-task-crud-api: Added Python 3.11+ (Backend) + FastAPI 0.104+, SQLModel 0.0.14+, Better Auth (JWT)
